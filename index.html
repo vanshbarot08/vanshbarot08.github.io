@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vansh Barot builds games and web platforms, and the 3D that goes with them." />
+    <meta name="theme-color" content="#04060d" />
+    <!-- What shows when the address is shared in a message or a post. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vansh Barot" />
+    <meta property="og:description" content="Vansh Barot builds games and web platforms, and the 3D that goes with them." />
+    <meta property="og:image" content="https://vanshbarot.vansh-barot-portfolio.workers.dev/og.jpg" />
+    <meta property="og:url" content="https://vanshbarot.vansh-barot-portfolio.workers.dev/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Vansh Barot</title>
+    <!-- The loading screen is styled here so it shows before anything else has arrived. -->
+    <style>html{background:#04060d}#loader{z-index:1000;color:#dfe7f5;background:radial-gradient(120% 80% at 50% 62%,#0b1730 0%,#04060d 62%);place-items:center;font:500 .9rem/1.4 system-ui,-apple-system,Segoe UI,sans-serif;transition:opacity .9s,visibility 0s linear .9s;display:grid;position:fixed;inset:0}#loader.is-done{opacity:0;visibility:hidden;pointer-events:none}.loader__sea{text-align:center;width:min(19rem,70vw);position:relative}.loader__lamp{width:9rem;height:9rem;margin:0 auto 1.6rem;position:relative}.loader__beam{background:conic-gradient(#ffd69600 0deg,#ffd69657 26deg,#ffd69600 52deg);border-radius:50%;animation:3.2s linear infinite loader-sweep;position:absolute;inset:0;-webkit-mask:radial-gradient(circle,#000 0 35%,#0000 70%);mask:radial-gradient(circle,#000 0 35%,#0000 70%)}.loader__light{background:#ffe2b0;border-radius:50%;width:.7rem;height:.7rem;margin:-.35rem;animation:3.2s ease-in-out infinite loader-glow;position:absolute;top:50%;left:50%;box-shadow:0 0 .9rem .25rem #ffbe6ebf,0 0 3.2rem 1rem #ffaa5a47}.loader__tide{background:#dfe7f524;border-radius:2px;height:2px;overflow:hidden}.loader__fill{transform-origin:0;background:linear-gradient(90deg,#6fb7c9,#ffd9a8);border-radius:2px;height:100%;transition:transform .7s cubic-bezier(.22,1,.36,1);transform:scaleX(.04)}.loader__name{letter-spacing:.01em;margin:1.1rem 0 .2rem;font-size:1.05rem}.loader__note{color:#dfe7f59e;margin:0}@keyframes loader-sweep{to{transform:rotate(360deg)}}@keyframes loader-glow{50%{transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){.loader__beam,.loader__light{animation:none}#loader,.loader__fill{transition-duration:10ms}}</style>
+    <noscript><style>#loader{display:none}</style></noscript>
+    <script type="module" crossorigin src="/assets/index-DzIkKmIE.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Bz_z5zri.css">
+    <link rel="modulepreload" crossorigin href="/assets/Scene-DjzoSm6C.js">
+    <link rel="modulepreload" crossorigin href="/assets/assets-BVOD7v2o.js">
+  </head>
+  <body>
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader__sea">
+        <div class="loader__lamp" aria-hidden="true"><div class="loader__beam"></div><div class="loader__light"></div></div>
+        <div class="loader__tide" aria-hidden="true"><div class="loader__fill" id="loader-fill"></div></div>
+        <p class="loader__name">Vansh Barot</p>
+        <p class="loader__note">Loading the island</p>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var loader = document.getElementById('loader');
+        var fill = document.getElementById('loader-fill');
+        var shown = 0.04, gone = false;
+        // Loading only ever moves forward.
+        window.__load = function (share) {
+          if (gone || share <= shown) return;
+          shown = Math.min(1, share);
+          fill.style.transform = 'scaleX(' + shown + ')';
+        };
+        window.__loaded = function () {
+          if (gone) return;
+          window.__load(1);
+          gone = true;
+          loader.classList.add('is-done');
+          setTimeout(function () { loader.remove(); }, 1200);
+        };
+        // While waiting on the network the line still creeps, so it never looks stuck.
+        var creep = setInterval(function () {
+          if (gone) return clearInterval(creep);
+          if (shown < 0.9) window.__load(shown + (0.9 - shown) * 0.03);
+        }, 400);
+        window.__load(0.1);
+        // If the site's code never arrives, do not leave the visitor behind a curtain.
+        setTimeout(window.__loaded, 20000);
+      })();
+    </script>
+    <div id="root"></div>
+  </body>
+</html>
